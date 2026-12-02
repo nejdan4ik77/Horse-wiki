@@ -38,7 +38,7 @@ if (registerForm) {
         const password = document.getElementById('regPassword').value.trim();
 
         try {
-            const response = await fetch('http://localhost:8000/register', {
+            const response = await fetch('/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username: username, password: password })
@@ -80,7 +80,7 @@ if (loginForm) {
         const password = document.getElementById('loginPassword').value.trim();
         
         try {
-            const response = await fetch('http://localhost:8000/login', {
+            const response = await fetch('/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username: username, password: password })
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Загрузка существующих комментариев
     async function loadComments() {
         try {
-            const response = await fetch(`http://localhost:8000/comments/${articleId}`);
+            const response = await fetch(`/comments/${articleId}`);
             const comments = await response.json();
             
             commentsList.innerHTML = '';
@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     if (confirm('Вы уверены, что хотите удалить этот комментарий?')) {
                         try {
-                            const delResponse = await fetch(`http://localhost:8000/comments/${commentId}?author=${encodeURIComponent(savedUsername)}`, {
+                            const delResponse = await fetch(`/comments/${commentId}?author=${encodeURIComponent(savedUsername)}`, {
                                 method: 'DELETE'
                             });
 
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.textContent = 'Отправка...';
             
             try {
-                const response = await fetch('http://localhost:8000/comments', {
+                const response = await fetch('/comments', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 // При отправке FormData браузер сам устанавливает правильные заголовки Content-Type
-                const response = await fetch('http://localhost:8000/articles', {
+                const response = await fetch('/articles', {
                     method: 'POST',
                     body: formData 
                 });
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             articlesToRender.forEach(article => {
                 const date = new Date(article.timestamp + 'Z').toLocaleDateString('ru-RU');
                 const imageHtml = article.image_url 
-                    ? `<img src="http://localhost:8000${article.image_url}" class="article-thumb" alt="Обложка">` 
+                    ? `<img src="${article.image_url}" class="article-thumb" alt="Обложка">` 
                     : '';
 
                 articlesList.innerHTML += `
@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         try {
-            const response = await fetch('http://localhost:8000/articles');
+            const response = await fetch('/articles');
             allArticles = await response.json();
             renderArticles(allArticles);
         } catch (error) {
@@ -446,13 +446,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!slug) return;
 
         try {
-            const response = await fetch(`http://localhost:8000/articles/${slug}`);
+            const response = await fetch(`/articles/${slug}`);
             if (response.ok) {
                 const article = await response.json();
                 const date = new Date(article.timestamp + 'Z').toLocaleString('ru-RU');
                 
                 const imageHtml = article.image_url 
-                    ? `<img src="http://localhost:8000${article.image_url}" class="article-main-img" alt="Обложка">` 
+                    ? `<img src="${article.image_url}" class="article-main-img" alt="Обложка">` 
                     : '';
 
                 const deleteArticleBtnHtml = (savedUsername === article.author) 
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     deleteArticleBtn.addEventListener('click', async () => {
                         if (confirm('Удалить эту статью навсегда? Все комментарии также будут удалены.')) {
                             try {
-                                const delResponse = await fetch(`http://localhost:8000/articles/${slug}?author=${encodeURIComponent(savedUsername)}`, {
+                                const delResponse = await fetch(`/articles/${slug}?author=${encodeURIComponent(savedUsername)}`, {
                                     method: 'DELETE'
                                 });
 
