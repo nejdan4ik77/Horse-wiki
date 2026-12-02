@@ -287,3 +287,34 @@ input[type="button"]:hover {
         height: 180px;
     }
 }
+/* Отступ снизу у поля ввода и кнопки отправки */
+textarea,
+#comment-form,
+.comment-form {
+    margin-bottom: 20px;
+    vertical-align: top;
+}
+
+/* Отступ сверху у всего списка комментариев */
+#comments-list,
+.comments-list,
+#comments {
+    margin-top: 20px;
+}
+
+/* Отступы между отдельными комментариями */
+.comment,
+.comment-item {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Отступ слева у кнопки «Удалить» */
+.comment button,
+.comment-item button,
+#comments-list button,
+#comments button {
+    margin-left: 10px;
+    margin-top: 5px;
+}
