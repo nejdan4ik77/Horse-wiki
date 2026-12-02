@@ -1,0 +1,289 @@
+/* Общие стили и фон */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('fon.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.93);
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #007bff;
+}
+
+/* ========================================= */
+/* БАЗОВЫЕ КНОПКИ (ПАСТЕЛЬНЫЙ СИНИЙ)         */
+/* ========================================= */
+button, 
+.btn, 
+.card-btn, 
+.wiki-link-btn, 
+.delete-article-btn,
+input[type="submit"],
+input[type="button"] {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #aec6cf; /* Пастельный синий */
+    color: #333; /* Темный текст для читаемости на светлом фоне */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+button:hover, 
+.btn:hover, 
+.card-btn:hover, 
+.wiki-link-btn:hover,
+.delete-article-btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: #9ab4bd;
+}
+
+/* ========================================= */
+/* СПЕЦИАЛЬНЫЕ КНОПКИ                        */
+/* ========================================= */
+
+/* Кнопка "Выход" (темнее) */
+.btn-logout {
+    background-color: #779ecb !important; /* Более темный синий */
+    color: #fff !important;
+}
+
+.btn-logout:hover {
+    background-color: #5e84b1 !important;
+}
+
+/* Кнопка "Написать статью" (сдвиг левее на 20px) */
+.btn-write {
+    transform: translateX(-20px);
+}
+
+/* ========================================= */
+/* СТРУКТУРА СТАТЕЙ И ФОРМ                   */
+/* ========================================= */
+.articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.article-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 4px;
+    display: flex;
+    gap: 15px;
+    background-color: #fff;
+}
+
+.article-thumb {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.article-info h3 {
+    margin-top: 0;
+}
+
+.article-info h3 a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.article-info h3 a:hover {
+    text-decoration: underline;
+}
+
+.article-meta {
+    color: #666;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* Скрытые элементы для Википедии */
+#wikiSearchContainer,
+#wikiSearchResult,
+#wikiContent {
+    display: none;
+}
+/* ========================================= */
+/* ВЕРХНЯЯ ПАНЕЛЬ И ЗАГОЛОВОК                */
+/* ========================================= */
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end; /* Выравнивание элементов по правому краю */
+    align-items: center;
+    gap: 15px; /* Отступ между кнопками и текстом */
+    padding: 15px 30px;
+    background-color: rgba(255, 255, 255, 0.93); /* Полупрозрачный фон панели */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+#userInfo {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+}
+
+.main-title {
+    text-align: center; /* Центрирование текста */
+    background-color: rgba(255, 255, 255, 0.93); /* Фон для читаемости */
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 0 auto 20px auto; /* Центрирование самого блока по горизонтали */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* ========================================= */
+/* СТРАНИЦА АВТОРИЗАЦИИ (auth.html)          */
+/* ========================================= */
+
+.auth-container {
+    background-color: rgba(255, 255, 255, 0.93);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 50px auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #007bff;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.auth-form button {
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-switch span {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-switch span:hover {
+    text-decoration: underline;
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none !important;
+}
+/* ========================================= */
+/* АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА        */
+/* ========================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .container,
+    .auth-container {
+        padding: 15px;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .btn-write {
+        transform: none; /* Убираем сдвиг влево на узких экранах */
+        margin-right: 0 !important;
+    }
+
+    .main-title {
+        font-size: 22px;
+        padding: 12px;
+    }
+
+    .article-card {
+        flex-direction: column; /* Картинка сверху, текст снизу */
+    }
+
+    .article-thumb {
+        width: 100%;
+        height: 180px;
+    }
+}

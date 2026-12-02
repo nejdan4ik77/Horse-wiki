@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фьёрд</title>
+    <!-- Подключение внешнего CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключение внешнего JS. Атрибут defer гарантирует загрузку после HTML -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Фьёрд</h1>
+        <img src="Fjord.jpg" alt="Лошадь Фьёрд" class="page-img">
+        
+        <h2>Описание</h2>
+        <p>Фьёрдская лошадь — одна из древнейших пород, выведенная в Норвегии. Это универсальная лошадь, которая используется как под седлом, так и в упряжи. Отличается неприхотливостью, выносливостью и уникальным диким окрасом.</p>
+        
+        <h2>Характеристики</h2>
+        <table class="data-table">
+            <tr>
+                <th>Происхождение</th>
+                <td>Норвегия</td>
+            </tr>
+            <tr>
+                <th>Рост в холке</th>
+                <td>135 - 150 см</td>
+            </tr>
+            <tr>
+                <th>Вес</th>
+                <td>400 - 500 кг</td>
+            </tr>
+            <tr>
+                <th>Масть</th>
+                <td>Саврасая (с темным ремнем вдоль спины)</td>
+            </tr>
+            <tr>
+                <th>Экстерьер</th>
+                <td>Компактное плотное телосложение, жесткая двухцветная грива (которую традиционно стригут стоячей), сильные ноги</td>
+            </tr>
+        </table>
+        
+        <a href="index.html" class="back-btn">Вернуться на главную</a>
+    </div>
+<!-- Секция комментариев -->
+<div class="comments-section" data-article-id="fjord">
+    <h3>Комментарии</h3>
+    
+    <!-- Форма отправки (доступна только при наличии логина в localStorage) -->
+    <div id="commentFormContainer" class="hidden">
+        <form id="commentForm">
+            <textarea id="commentText" placeholder="Напишите комментарий..." required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+    <div id="commentAuthPrompt">
+        <p><a href="auth.html">Войдите</a>, чтобы оставить комментарий.</p>
+    </div>
+
+    <!-- Контейнер для загруженных комментариев -->
+    <div id="commentsList">Загрузка...</div>
+</div>
+</body>
+</html>

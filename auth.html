@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и Регистрация</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="auth-container">
+        
+        <!-- Блок авторизации -->
+        <div id="loginBlock">
+            <h2>Вход</h2>
+            <form id="loginForm" class="auth-form">
+                <input type="text" id="loginUsername" placeholder="Логин" required>
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+            <div class="auth-switch">
+                Нет аккаунта? <span id="showRegister">Зарегистрироваться</span>
+            </div>
+        </div>
+
+        <!-- Блок регистрации -->
+        <div id="registerBlock" class="hidden">
+            <h2>Регистрация</h2>
+            <form id="registerForm" class="auth-form">
+                <input type="text" id="regUsername" placeholder="Придумайте логин" required>
+                <input type="password" id="regPassword" placeholder="Придумайте пароль" required>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <div class="auth-switch">
+                Уже есть аккаунт? <span id="showLogin">Войти</span>
+            </div>
+        </div>
+        
+        <br>
+        <a href="index.html" class="back-btn">На главную</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание статьи</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="header-actions">
+        <!-- Блок авторизации -->
+    </div>
+
+    <div class="container">
+        <h1>Опубликовать статью</h1>
+        <a href="index.html" class="back-btn">На главную</a>
+
+        <!-- Блок для неавторизованных -->
+        <div id="authWarning" class="hidden">
+            <p>Только авторизованные пользователи могут публиковать статьи. Пожалуйста, <a href="auth.html">войдите в систему</a>.</p>
+        </div>
+
+        <!-- Форма создания статьи -->
+        <form id="createArticleForm" class="hidden">
+            <div class="form-group">
+                <label for="articleTitle">Заголовок статьи:</label>
+                <input type="text" id="articleTitle" placeholder="Например: Арабская порода" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="articleSlug">Идентификатор для ссылки (только латиница и дефисы):</label>
+                <input type="text" id="articleSlug" placeholder="Например: arabian" pattern="[a-zA-Z0-9-]+" required>
+            </div>
+
+            <div class="form-group">
+                <label for="articleContent">Текст статьи:</label>
+			<div class="form-group">
+                <label for="articleImage">Обложка статьи (необязательно):</label>
+                <input type="file" id="articleImage" accept="image/*">
+            		</div>
+                <textarea id="articleContent" rows="15" placeholder="Введите текст здесь..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Опубликовать</button>
+        </form>
+    </div>
+</body>
+</html>

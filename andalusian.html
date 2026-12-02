@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Андалузская порода</title>
+    <!-- Подключение внешнего CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключение внешнего JS. Атрибут defer гарантирует загрузку после HTML -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Андалузская порода</h1>
+        <!-- Изображение с главной страницы -->
+        <img src="Andaluz.jpg" alt="Андалузская лошадь" class="page-img">
+        
+        <h2>Описание</h2>
+        <p>Андалузская (испанская) — порода, выведенная в Испании. Применяется в конном туризме, выездке и цирковых выступлениях. Отличается сильной привязанностью к человеку.</p>
+        
+        <h2>Характеристики</h2>
+        <table class="data-table">
+            <tr>
+                <th>Происхождение</th>
+                <td>Испания</td>
+            </tr>
+            <tr>
+                <th>Рост в холке</th>
+                <td>150 - 162 см</td>
+            </tr>
+            <tr>
+                <th>Вес</th>
+                <td>400 кг</td>
+            </tr>
+            <tr>
+                <th>Масть</th>
+                <td>Преимущественно серая, реже вороная, гнедая, рыжая</td>
+            </tr>
+            <tr>
+                <th>Экстерьер</th>
+                <td>Выразительные миндалевидные глаза, небольшие уши, выдающийся гребень, крупная шея с плавным изгибом</td>
+            </tr>
+        </table>
+        
+        <!-- Кнопка возврата -->
+        <a href="index.html" class="back-btn">Вернуться на главную</a>
+    </div>
+<!-- Секция комментариев -->
+<div class="comments-section" data-article-id="andalusian">
+    <h3>Комментарии</h3>
+    
+    <!-- Форма отправки (доступна только при наличии логина в localStorage) -->
+    <div id="commentFormContainer" class="hidden">
+        <form id="commentForm">
+            <textarea id="commentText" placeholder="Напишите комментарий..." required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+    <div id="commentAuthPrompt">
+        <p><a href="auth.html">Войдите</a>, чтобы оставить комментарий.</p>
+    </div>
+
+    <!-- Контейнер для загруженных комментариев -->
+    <div id="commentsList">Загрузка...</div>
+</div>
+</body>
+</html>

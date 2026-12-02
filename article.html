@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чтение статьи</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="header-actions">
+        <!-- Блок авторизации подхватится скриптом -->
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">На главную</a>
+        
+        <!-- Контейнер для текста статьи -->
+        <div id="articleContainer">
+            <h2>Загрузка...</h2>
+        </div>
+
+        <!-- Секция комментариев (без атрибута data-article-id, он возьмется из URL) -->
+        <div class="comments-section" id="commentsBlock" style="display: none;">
+            <h3>Обсуждение</h3>
+            
+            <div id="commentFormContainer" class="hidden">
+                <form id="commentForm">
+                    <textarea id="commentText" placeholder="Напишите сообщение..." required></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+            
+            <div id="commentAuthPrompt">
+                <p><a href="auth.html">Войдите</a>, чтобы оставить комментарий.</p>
+            </div>
+
+            <div id="commentsList">Загрузка комментариев...</div>
+        </div>
+    </div>
+</body>
+</html>
