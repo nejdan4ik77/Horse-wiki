@@ -23,10 +23,8 @@ body {
 h1 {
     color: #007bff;
 }
+/* БАЗОВЫЕ КНОПКИ */
 
-/* ========================================= */
-/* БАЗОВЫЕ КНОПКИ (ПАСТЕЛЬНЫЙ СИНИЙ)         */
-/* ========================================= */
 button, 
 .btn, 
 .card-btn, 
@@ -57,12 +55,12 @@ input[type="button"]:hover {
     background-color: #9ab4bd;
 }
 
-/* ========================================= */
-/* СПЕЦИАЛЬНЫЕ КНОПКИ                        */
-/* ========================================= */
+
+/* СПЕЦИАЛЬНЫЕ КНОПКИ  */
+
 
 .btn-logout {
-    background-color: #779ecb !important; /* Более темный синий */
+    background-color: #779ecb !important; 
     color: #fff !important;
 }
 
@@ -75,9 +73,8 @@ input[type="button"]:hover {
     transform: translateX(-20px);
 }
 
-/* ========================================= */
-/* СТРУКТУРА СТАТЕЙ И ФОРМ                   */
-/* ========================================= */
+
+/* СТРУКТУРА СТАТЕЙ И ФОРМ  */
 .articles-grid {
     display: flex;
     flex-direction: column;
@@ -139,23 +136,23 @@ input[type="button"]:hover {
     font-family: inherit;
 }
 
-/* Скрытые элементы для Википедии */
+
 #wikiSearchContainer,
 #wikiSearchResult,
 #wikiContent {
     display: none;
 }
-/* ========================================= */
-/* ВЕРХНЯЯ ПАНЕЛЬ И ЗАГОЛОВОК                */
-/* ========================================= */
+
+/* ВЕРХНЯЯ ПАНЕЛЬ И ЗАГОЛОВОК  */
+
 
 .header-actions {
     display: flex;
-    justify-content: flex-end; /* Выравнивание элементов по правому краю */
+    justify-content: flex-end; 
     align-items: center;
-    gap: 15px; /* Отступ между кнопками и текстом */
+    gap: 15px; 
     padding: 15px 30px;
-    background-color: rgba(255, 255, 255, 0.93); /* Полупрозрачный фон панели */
+    background-color: rgba(255, 255, 255, 0.93); 
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     margin-bottom: 20px;
 }
@@ -167,17 +164,17 @@ input[type="button"]:hover {
 }
 
 .main-title {
-    text-align: center; /* Центрирование текста */
-    background-color: rgba(255, 255, 255, 0.93); /* Фон для читаемости */
+    text-align: center; 
+    background-color: rgba(255, 255, 255, 0.93); 
     padding: 15px;
     border-radius: 8px;
     max-width: 900px;
-    margin: 0 auto 20px auto; /* Центрирование самого блока по горизонтали */
+    margin: 0 auto 20px auto; 
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
-/* ========================================= */
-/* СТРАНИЦА АВТОРИЗАЦИИ (auth.html)          */
-/* ========================================= */
+
+/* СТРАНИЦА АВТОРИЗАЦИИ */
+
 
 .auth-container {
     background-color: rgba(255, 255, 255, 0.93);
@@ -247,9 +244,9 @@ input[type="button"]:hover {
 .hidden {
     display: none !important;
 }
-/* ========================================= */
-/* АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА        */
-/* ========================================= */
+
+/* АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА   */
+
 @media (max-width: 600px) {
     body {
         padding: 10px;
@@ -268,7 +265,7 @@ input[type="button"]:hover {
     }
 
     .btn-write {
-        transform: none; /* Убираем сдвиг влево на узких экранах */
+        transform: none; 
         margin-right: 0 !important;
     }
 
@@ -278,7 +275,7 @@ input[type="button"]:hover {
     }
 
     .article-card {
-        flex-direction: column; /* Картинка сверху, текст снизу */
+        flex-direction: column; 
     }
 
     .article-thumb {
@@ -286,7 +283,7 @@ input[type="button"]:hover {
         height: 180px;
     }
 }
-/* Отступ снизу у поля ввода и кнопки отправки */
+
 textarea,
 #comment-form,
 .comment-form {
@@ -294,14 +291,14 @@ textarea,
     vertical-align: top;
 }
 
-/* Отступ сверху у всего списка комментариев */
+
 #comments-list,
 .comments-list,
 #comments {
     margin-top: 20px;
 }
 
-/* Отступы между отдельными комментариями */
+
 .comment,
 .comment-item {
     margin-bottom: 15px;
@@ -309,7 +306,7 @@ textarea,
     border-bottom: 1px solid #e0e0e0;
 }
 
-/* Отступ слева у кнопки «Удалить» */
+
 .comment button,
 .comment-item button,
 #comments-list button,

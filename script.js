@@ -1,6 +1,4 @@
-// ==========================================
-// 1. Переключение между формами входа и регистрации
-// ==========================================
+//  Переключение между формами входа и регистрации
 document.addEventListener('DOMContentLoaded', () => {
     const loginBlock = document.getElementById('loginBlock');
     const registerBlock = document.getElementById('registerBlock');
@@ -20,9 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// ==========================================
-// 2. Обработка регистрации
-// ==========================================
+//  Обработка регистрации
 const registerForm = document.getElementById('registerForm');
 if (registerForm) {
     registerForm.addEventListener('submit', async function(e) {
@@ -62,9 +58,8 @@ if (registerForm) {
     });
 }
 
-// ==========================================
-// 3. Обработка входа
-// ==========================================
+
+//  Обработка входа
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
     loginForm.addEventListener('submit', async function(e) {
@@ -104,14 +99,12 @@ if (loginForm) {
     });
 }
 
-// ==========================================
-// 4. Проверка статуса авторизации в шапке
-// ==========================================
+// Проверка статуса авторизации в шапке
 
 document.addEventListener('DOMContentLoaded', () => {
     const headerActions = document.querySelector('.header-actions');
     const savedUsername = localStorage.getItem('username');
-    const createBtn = document.getElementById('createBtn'); // Находим новую кнопку
+    const createBtn = document.getElementById('createBtn'); 
 
     if (headerActions && savedUsername) {
         headerActions.innerHTML = `
@@ -127,22 +120,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// ==========================================
-// 5. Система комментариев / чатов
-// ==========================================
+// Система комментариев
 document.addEventListener('DOMContentLoaded', () => {
     const commentsSection = document.querySelector('.comments-section');
     if (!commentsSection) return;
-
-    // Сначала ищем ID в атрибуте (для старых статичных страниц). 
-    // Если его нет, берем ID из URL (для универсального article.html).
     let articleId = commentsSection.getAttribute('data-article-id');
     if (!articleId) {
         const urlParams = new URLSearchParams(window.location.search);
         articleId = urlParams.get('id');
     }
     
-    // Если идентификатора нет вообще, прерываем скрипт
     if (!articleId) return;
     const commentFormContainer = document.getElementById('commentFormContainer');
     const commentAuthPrompt = document.getElementById('commentAuthPrompt');
@@ -150,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const commentsList = document.getElementById('commentsList');
     const savedUsername = localStorage.getItem('username');
 
-    // Показываем форму только авторизованным
+ 
     if (savedUsername) {
         commentFormContainer.classList.remove('hidden');
         if (commentAuthPrompt) commentAuthPrompt.classList.add('hidden');
@@ -254,9 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadComments();
 });
-// ==========================================
-// 6. Создание новой статьи 
-// ==========================================
+
+// Создание новой статьи 
 document.addEventListener('DOMContentLoaded', () => {
     const createArticleForm = document.getElementById('createArticleForm');
     const authWarning = document.getElementById('authWarning');
@@ -276,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Публикация...';
 
-            // Формируем FormData для отправки файлов и текста вместе
             const formData = new FormData();
             formData.append('title', document.getElementById('articleTitle').value.trim());
             formData.append('content', document.getElementById('articleContent').value.trim());
@@ -288,7 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                // При отправке FormData браузер сам устанавливает правильные заголовки Content-Type
                 const response = await fetch('/articles', {
                     method: 'POST',
                     body: formData 
@@ -311,9 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// ==========================================
-// 7. Загрузка списка статей и поиск (index.html)
-// ==========================================
+//  Загрузка списка статей и поиск
 document.addEventListener('DOMContentLoaded', async () => {
     const articlesList = document.getElementById('articlesList');
     const searchInput = document.getElementById('searchInput');
@@ -376,14 +358,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                     wikiSearchContainer.style.display = 'block';
                     searchWikiBtn.style.display = 'block';
                     searchWikiBtn.textContent = `Искать «${rawQuery}» в Википедии`;
-                    wikiSearchResult.style.display = 'none'; // Скрываем старые результаты
+                    wikiSearchResult.style.display = 'none';
                 } else {
                     wikiSearchContainer.style.display = 'none';
                 }
             });
         }
 
-        // Нажатие на кнопку поиска в Википедии
+        // Кнопка поиска в Википедии
         if (searchWikiBtn) {
             searchWikiBtn.addEventListener('click', async () => {
                 if (!currentSearchQuery) return;
@@ -392,7 +374,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 searchWikiBtn.textContent = 'Загрузка...';
 
                 try {
-                    // Параметр &redirects=1 исправляет ошибки регистра и окончаний
                     const url = `https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exsentences=7&explaintext=1&redirects=1&titles=${encodeURIComponent(currentSearchQuery)}&format=json&origin=*`;
                     
                     const response = await fetch(url);
@@ -404,7 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 		    if (pageId === "-1") {
                         wikiSearchResult.innerHTML = `<strong>Внимание:</strong> По запросу «${currentSearchQuery}» в Википедии статья не найдена.`;
-                        wikiSearchResult.style.borderLeftColor = '#dc3545'; // Красная полоса
+                        wikiSearchResult.style.borderLeftColor = '#dc3545'; 
                     } else {
                         const pageTitle = pages[pageId].title;
                         const articleUrl = `https://ru.wikipedia.org/wiki/${encodeURIComponent(pageTitle)}`;
@@ -414,7 +395,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             ${pages[pageId].extract}<br><br>
                             <a href="${articleUrl}" target="_blank" class="wiki-link-btn" style="display: inline-block; margin-top: 10px;">Читать полностью на Википедии ↗</a>
                         `;
-                        wikiSearchResult.style.borderLeftColor = '#0056b3'; // Синяя полоса
+                        wikiSearchResult.style.borderLeftColor = '#0056b3'; 
                     }
                     
                     wikiSearchResult.style.display = 'block';
@@ -430,9 +411,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 });
-// ==========================================
-// 8. Загрузка конкретной статьи (article.html)
-// ==========================================
+
+// Загрузка конкретной статьи
 document.addEventListener('DOMContentLoaded', async () => {
     const articleContainer = document.getElementById('articleContainer');
     const commentsBlock = document.getElementById('commentsBlock');
@@ -458,7 +438,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     ? `<button id="deleteArticleBtn" class="delete-article-btn">Удалить статью</button>` 
                     : '';
 
-                // Отрисовка статьи и кнопки Википедии
+                
                 articleContainer.innerHTML = `
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                         <h1>${article.title}</h1>

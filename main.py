@@ -17,7 +17,7 @@ load_dotenv()
 DATABASE_PATH = os.getenv("DATABASE_PATH", "app.db")
 UPLOAD_DIR = os.getenv("UPLOAD_DIR", "uploads")
 
-# 1. Настройка папки для хранения картинок
+#  Настройка папки для хранения картинок
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 class UserAuth(BaseModel):
@@ -29,7 +29,7 @@ class CommentCreate(BaseModel):
     author: str
     content: str
 
-# 2. Инициализация приложения
+#  Инициализация приложения
 app = FastAPI()
 
 app.add_middleware(
@@ -42,10 +42,10 @@ app.add_middleware(
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-# Раздача загруженных картинок по адресу /uploads
+# Раздача загруженных картинок
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
-# 3. База данных
+#  База данных
 def get_db():
     conn = sqlite3.connect(DATABASE_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
@@ -92,7 +92,7 @@ def startup():
     db.commit()
     db.close()
 
-# 4. Эндпоинты аутентификации
+#  Эндпоинты аутентификации
 @app.post("/register")
 def register(user: UserAuth, db: sqlite3.Connection = Depends(get_db)):
     try:
@@ -113,7 +113,7 @@ def login(user: UserAuth, db: sqlite3.Connection = Depends(get_db)):
         raise HTTPException(status_code=401, detail="Неверный логин или пароль")
     return {"message": "Авторизация успешна"}
 
-# 5. Эндпоинты статей
+#  Эндпоинты статей
 @app.post("/articles")
 def create_article(
     title: str = Form(...),
@@ -127,7 +127,7 @@ def create_article(
 
     image_url = None
     if image and image.filename:
-        # с помощью uuid уникальныое имя файла картинки, 
+        # уникальныое имя файла картинки 
         file_ext = os.path.splitext(image.filename)[1]
         unique_filename = f"{uuid.uuid4()}{file_ext}"
         file_location = os.path.join(UPLOAD_DIR, unique_filename)
@@ -142,7 +142,7 @@ def create_article(
             (slug, title, content, author, image_url)
         )
         db.commit()
-        # Возвращаем сгенерированный slug фронтенду
+     
         return {"message": "Статья опубликована", "slug": slug}
     except sqlite3.IntegrityError:
         raise HTTPException(status_code=500, detail="Ошибка уникальности идентификатора")
@@ -186,7 +186,7 @@ def delete_article(slug: str, author: str, db: sqlite3.Connection = Depends(get_
     db.commit()
     return {"message": "Статья и её комментарии удалены"}
 
-# 6. Эндпоинты комментариев
+#  Эндпоинты комментариев
 @app.post("/comments")
 def add_comment(comment: CommentCreate, db: sqlite3.Connection = Depends(get_db)):
     db.execute(
@@ -216,7 +216,7 @@ def delete_comment(comment_id: int, author: str, db: sqlite3.Connection = Depend
     db.commit()
     return {"message": "Удалено"}
 
-# 7. Раздача фронтенда (строго в конце файла)
+# Раздача фронтенда
 ALLOWED_STATIC_FILES = {
     "index.html",
     "auth.html",
