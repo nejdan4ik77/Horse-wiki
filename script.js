@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadComments();
 });
 // ==========================================
-// 6. Создание новой статьи (с картинкой)
+// 6. Создание новой статьи 
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     const createArticleForm = document.getElementById('createArticleForm');
@@ -279,7 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
             // Формируем FormData для отправки файлов и текста вместе
             const formData = new FormData();
             formData.append('title', document.getElementById('articleTitle').value.trim());
-            formData.append('slug', document.getElementById('articleSlug').value.trim().toLowerCase());
             formData.append('content', document.getElementById('articleContent').value.trim());
             formData.append('author', savedUsername);
 

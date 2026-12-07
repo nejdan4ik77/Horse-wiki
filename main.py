@@ -1,13 +1,15 @@
-import os
-import shutil
+import os #папки, пути
+import shutil#файлы
 import sqlite3
-from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Depends, File, UploadFile, Form
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-from pydantic import BaseModel
-from passlib.context import CryptContext
+from dotenv import load_dotenv#настройки API из env
+from fastapi import FastAPI, HTTPException, Depends, File, UploadFile, Form#связка с html на вход
+from fastapi.middleware.cors import CORSMiddleware#разрешшение отправки запросов на сервер
+from fastapi.staticfiles import StaticFiles#связка с html на выход (папки)
+from fastapi.responses import FileResponse#использование конкретного файла
+from pydantic import BaseModel#схемы данных FASTAPI и JSON
+from passlib.context import CryptContext#хешироваение паролей
+import uuid# создание id
+
 
 # Загрузка переменных из .env
 load_dotenv()
@@ -113,20 +115,26 @@ def login(user: UserAuth, db: sqlite3.Connection = Depends(get_db)):
 
 # 5. Эндпоинты статей
 @app.post("/articles")
-async def create_article(
+def create_article(
     title: str = Form(...),
-    slug: str = Form(...),
     content: str = Form(...),
     author: str = Form(...),
     image: UploadFile = File(None),
     db: sqlite3.Connection = Depends(get_db)
 ):
+    #  Автоматическая генерация уникального идентификатора 
+    slug = str(uuid.uuid4())
+
     image_url = None
     if image and image.filename:
-        file_location = os.path.join(UPLOAD_DIR, image.filename)
+        # с помощью uuid уникальныое имя файла картинки, 
+        file_ext = os.path.splitext(image.filename)[1]
+        unique_filename = f"{uuid.uuid4()}{file_ext}"
+        file_location = os.path.join(UPLOAD_DIR, unique_filename)
+        
         with open(file_location, "wb") as buffer:
             shutil.copyfileobj(image.file, buffer)
-        image_url = f"/uploads/{image.filename}"
+        image_url = f"/uploads/{unique_filename}"
 
     try:
         db.execute(
@@ -134,9 +142,11 @@ async def create_article(
             (slug, title, content, author, image_url)
         )
         db.commit()
-        return {"message": "Статья опубликована"}
+        # Возвращаем сгенерированный slug фронтенду
+        return {"message": "Статья опубликована", "slug": slug}
     except sqlite3.IntegrityError:
-        raise HTTPException(status_code=400, detail="Статья с таким идентификатором (URL) уже существует")
+        raise HTTPException(status_code=500, detail="Ошибка уникальности идентификатора")
+
 
 @app.get("/articles")
 def get_articles(db: sqlite3.Connection = Depends(get_db)):

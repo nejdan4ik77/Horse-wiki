@@ -36,8 +36,8 @@ input[type="submit"],
 input[type="button"] {
     display: inline-block;
     padding: 10px 15px;
-    background-color: #aec6cf; /* Пастельный синий */
-    color: #333; /* Темный текст для читаемости на светлом фоне */
+    background-color: #aec6cf; 
+    color: #333;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -61,7 +61,6 @@ input[type="button"]:hover {
 /* СПЕЦИАЛЬНЫЕ КНОПКИ                        */
 /* ========================================= */
 
-/* Кнопка "Выход" (темнее) */
 .btn-logout {
     background-color: #779ecb !important; /* Более темный синий */
     color: #fff !important;
@@ -71,7 +70,7 @@ input[type="button"]:hover {
     background-color: #5e84b1 !important;
 }
 
-/* Кнопка "Написать статью" (сдвиг левее на 20px) */
+
 .btn-write {
     transform: translateX(-20px);
 }
